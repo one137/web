@@ -6,65 +6,65 @@
       <description>Last 10 notes on one137</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
-    <title>fail2ban</title>
-    <link>https://one137.dev/knowledge/Homelab/Security/fail2ban</link>
-    <guid>https://one137.dev/knowledge/Homelab/Security/fail2ban</guid>
-    <description>Security tool that monitors log files for suspicious activity (like repeated failed login attempts) and automatically blocks offending IP addresses for a specified period of time ...</description>
-    <pubDate>Fri, 06 Nov 2026 21:32:37 GMT</pubDate>
+    <title>Building this homelab</title>
+    <link>https://one137.dev/knowledge/Homelab/Building-this-homelab</link>
+    <guid>https://one137.dev/knowledge/Homelab/Building-this-homelab</guid>
+    <description>The order this homelab was built in, and the reason each piece has to come where it does. Homelab Services lists what runs, Services and network layout draws how any of it is reached, and each note holds its own commands.</description>
+    <pubDate>Mon, 07 Dec 2026 08:59:58 GMT</pubDate>
   </item><item>
-    <title>Mailrise</title>
-    <link>https://one137.dev/knowledge/Homelab/Services/Mailrise</link>
-    <guid>https://one137.dev/knowledge/Homelab/Services/Mailrise</guid>
-    <description>Setup Stack config: github.com/one137/dockerhost-stacks/blob/main/stacks/50-mailrise.yml mailrise.conf (file needs to be readable by user 999): configs: proxmox-notices-telegram: ...</description>
-    <pubDate>Fri, 06 Nov 2026 20:43:22 GMT</pubDate>
+    <title>Telegram</title>
+    <link>https://one137.dev/knowledge/Homelab/Services/Telegram</link>
+    <guid>https://one137.dev/knowledge/Homelab/Services/Telegram</guid>
+    <description>Every notification in the lab ends up in Telegram, posted by one bot into two groups: Homelab alerts, with notifications on: something broke, or someone did something ...</description>
+    <pubDate>Mon, 07 Dec 2026 08:50:34 GMT</pubDate>
   </item><item>
-    <title>Proxmox</title>
-    <link>https://one137.dev/knowledge/Homelab/OS-and-Virtualization/Proxmox</link>
-    <guid>https://one137.dev/knowledge/Homelab/OS-and-Virtualization/Proxmox</guid>
-    <description>Linux Systems Setup Quid Proxmox Virtual Environment (Proxmox VE or PVE) is a Virtualization platform designed for the provisioning of HCI (hyper-converged infrastructure: virtualized ...</description>
-    <pubDate>Fri, 06 Nov 2026 20:43:08 GMT</pubDate>
+    <title>Services and network layout</title>
+    <link>https://one137.dev/knowledge/Homelab/Services/Services-and-network-layout</link>
+    <guid>https://one137.dev/knowledge/Homelab/Services/Services-and-network-layout</guid>
+    <description>Four questions: how a request gets in, what deliberately does not go through the front door, where the machines and the bytes are, and how a failure gets noticed ...</description>
+    <pubDate>Mon, 07 Dec 2026 08:31:00 GMT</pubDate>
   </item><item>
-    <title>UFW and Docker</title>
-    <link>https://one137.dev/knowledge/Homelab/Security/UFW-and-Docker</link>
-    <guid>https://one137.dev/knowledge/Homelab/Security/UFW-and-Docker</guid>
-    <description>For the generic UFW setup, see Linux Systems Setup. This is the dockerhost firewall: a host layer (ufw) and a Docker layer on top of it (ufw-docker). Its rules rely on Docker allocating networks inside 172.16.0.0/12 only, which its pinned address pools guarantee (the WireGuard network, 10.100.0.0/24, is set by hand).</description>
-    <pubDate>Fri, 06 Nov 2026 20:43:08 GMT</pubDate>
-  </item><item>
-    <title>Homelab Networking</title>
-    <link>https://one137.dev/knowledge/Homelab/Services/Homelab-Networking</link>
-    <guid>https://one137.dev/knowledge/Homelab/Services/Homelab-Networking</guid>
-    <description>See Services and network layout. Useful commands ip address ip route On macOS, if using a conflicting subnet such as 192.168.1.0/24 (not the case of this homelab anymore), explicitly route IPs 192.168.1.96/28 (16 IPs, 96-111) through the VPN interface: sudo route add -net 192.168.1.96 -netmask 255.255.255.240 -interface utun4 Flush DNS chache: sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder List all tcp/udp listening ports and their proceses: sudo ss -tulpn or netstat if ss is unavailable Display the kernel routing table: netstat -r Docker Networking Using a star network, where each container is isolated from one another (except where a stack joins another’s network on purpose, e.g.</description>
-    <pubDate>Fri, 06 Nov 2026 20:43:08 GMT</pubDate>
-  </item><item>
-    <title>Linux Systems Setup</title>
-    <link>https://one137.dev/knowledge/Homelab/OS-and-Virtualization/Linux-Systems-Setup</link>
-    <guid>https://one137.dev/knowledge/Homelab/OS-and-Virtualization/Linux-Systems-Setup</guid>
-    <description>General (Debian) # As root, if no admin user created at install apt install sudo &amp;&amp; adduser USER &amp;&amp; usermod -aG sudo USER su - USER # As admin user sudo apt update &amp;&amp; ...</description>
-    <pubDate>Fri, 06 Nov 2026 20:43:08 GMT</pubDate>
-  </item><item>
-    <title>Comments API</title>
-    <link>https://one137.dev/knowledge/Homelab/Public-website/Comments-API</link>
-    <guid>https://one137.dev/knowledge/Homelab/Public-website/Comments-API</guid>
-    <description>Custom solution that provides a comments section to every page of the Wiki. The frontend is generated by a script which is included at the bottom of every Quartz page.</description>
-    <pubDate>Fri, 06 Nov 2026 20:43:08 GMT</pubDate>
-  </item><item>
-    <title>iSCSI</title>
-    <link>https://one137.dev/knowledge/Homelab/Storage/iSCSI</link>
-    <guid>https://one137.dev/knowledge/Homelab/Storage/iSCSI</guid>
-    <description>Internet SCSI is an IP-based storage networking standard for linking data storage facilities. iSCSI provides block-level access to storage devices by carrying SCSI commands over a TCP/IP network.</description>
-    <pubDate>Fri, 06 Nov 2026 20:43:08 GMT</pubDate>
-  </item><item>
-    <title>2 – Domains and DNS</title>
-    <link>https://one137.dev/knowledge/Homelab/Internet-Infrastructure/Introductory-presentation/2-%E2%80%93-Domains-and-DNS</link>
-    <guid>https://one137.dev/knowledge/Homelab/Internet-Infrastructure/Introductory-presentation/2-%E2%80%93-Domains-and-DNS</guid>
-    <description>DNS Fundamentals DNS (Domain Name System) translates human-readable domain names into IP addresses Like a phone book for the Internet… or your LAN On the Internet: hierarchical, ...</description>
-    <pubDate>Fri, 06 Nov 2026 20:43:08 GMT</pubDate>
+    <title>Homelab</title>
+    <link>https://one137.dev/knowledge/Homelab/Homelab</link>
+    <guid>https://one137.dev/knowledge/Homelab/Homelab</guid>
+    <description>A self-hosting experiment to provide the IT services I actually use and to hack around and learn about IT infrastructure and related topics. The pages’ content serve a dual role: remembering what I’ve done and how, to be able to replicate all setups from scratch, writing down some of the things I’ve learned, to understand and remember them better.</description>
+    <pubDate>Mon, 07 Dec 2026 08:30:21 GMT</pubDate>
   </item><item>
     <title>TrueNAS</title>
     <link>https://one137.dev/knowledge/Homelab/OS-and-Virtualization/TrueNAS</link>
     <guid>https://one137.dev/knowledge/Homelab/OS-and-Virtualization/TrueNAS</guid>
     <description>TrueNAS Scale is a network-attached storage (NAS) product produced by iXsystems. Based on the Open ZFS file system, it runs on Linux and is compatible with virtualization hosts such as Proxmox.</description>
-    <pubDate>Fri, 06 Nov 2026 20:43:08 GMT</pubDate>
+    <pubDate>Mon, 07 Dec 2026 08:30:21 GMT</pubDate>
+  </item><item>
+    <title>Diun</title>
+    <link>https://one137.dev/knowledge/Homelab/Services/Diun</link>
+    <guid>https://one137.dev/knowledge/Homelab/Services/Diun</guid>
+    <description>Docker Image Update Notifier is a CLI application to receive notifications when a Docker image is updated on a Docker registry. Allow watching a Docker repository and report new tags Include and exclude filters with regular expression for tags Internal cron implementation Docker, Kubernetes, Swarm, Nomad, Dockerfile and File providers available crazymax.dev/diun/ Setup Stack config: github.com/one137/dockerhost-stacks/blob/main/stacks/60-diun.yml Notifications go to the muted Homelab reports group: TELEGRAM_CHATID in the stack’s env, see Telegram.</description>
+    <pubDate>Mon, 07 Dec 2026 08:30:21 GMT</pubDate>
+  </item><item>
+    <title>Healthchecks</title>
+    <link>https://one137.dev/knowledge/Homelab/Services/Healthchecks</link>
+    <guid>https://one137.dev/knowledge/Homelab/Services/Healthchecks</guid>
+    <description>healthchecks.io Get notified when a scheduled task doesn’t run (on time): Send an HTTP GET to healthchecks.io every time the job run If the job does’t ping on time, get alerted by Healthchecks.io ...</description>
+    <pubDate>Mon, 07 Dec 2026 08:30:21 GMT</pubDate>
+  </item><item>
+    <title>Mailrise</title>
+    <link>https://one137.dev/knowledge/Homelab/Services/Mailrise</link>
+    <guid>https://one137.dev/knowledge/Homelab/Services/Mailrise</guid>
+    <description>Setup Stack config: github.com/one137/dockerhost-stacks/blob/main/stacks/50-mailrise.yml mailrise.conf (file needs to be readable by user 999): configs: proxmox-notices-telegram: ...</description>
+    <pubDate>Mon, 07 Dec 2026 08:30:21 GMT</pubDate>
+  </item><item>
+    <title>Uptime-Kuma</title>
+    <link>https://one137.dev/knowledge/Homelab/Services/Uptime-Kuma</link>
+    <guid>https://one137.dev/knowledge/Homelab/Services/Uptime-Kuma</guid>
+    <description>Service monitoring tool with fancy UI. Monitoring uptime for HTTP(S) / TCP / Keyword and Json Query / Ping / DNS Record / Docker Containers / etc Notifications via Telegram, Pushover, SMTP, and 90 more Multiple status pages, Mappable to specific domains Ping chart, Certificate info, and much more.</description>
+    <pubDate>Mon, 07 Dec 2026 08:30:21 GMT</pubDate>
+  </item><item>
+    <title>Watchtower</title>
+    <link>https://one137.dev/knowledge/Homelab/Services/Watchtower</link>
+    <guid>https://one137.dev/knowledge/Homelab/Services/Watchtower</guid>
+    <description>TODO Setup Stack config: github.com/one137/dockerhost-stacks/blob/main/stacks/60-watchtower.yml Notifications go to the muted Homelab reports group: TELEGRAM_CHATID ...</description>
+    <pubDate>Mon, 07 Dec 2026 08:30:21 GMT</pubDate>
   </item>
     </channel>
   </rss>
