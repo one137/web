@@ -7,7 +7,7 @@ const minSubmitTime = 3000
 
 const resubmissionDelay = 1000
 
-let newCommentForm, submitBtn, errorDiv, commentsListDiv // Elements created by injectCommentSection()
+let newCommentForm, submitBtn, errorDiv, noticeDiv, commentsListDiv // Elements created by injectCommentSection()
 let isSubmitting = false
 
 /**
@@ -82,6 +82,7 @@ async function handleSubmit(event) {
     isSubmitting = true
     submitBtn.disabled = true
     errorDiv.style.display = "none"
+    noticeDiv.style.display = "none"
 
     const formData = {
         author: document.getElementsByName("cmt-author")[0].value.trim(),
@@ -112,8 +113,13 @@ async function handleSubmit(event) {
             throw new Error(data.error || "Failed to submit comment")
         }
 
+        const { status } = await response.json()
         newCommentForm.reset()
-        document.getElementsByName("cmt-timestamp").value = Date.now()
+        document.getElementsByName("cmt-timestamp")[0].value = Date.now()
+        if (status !== "approved") { // Held by the backend's moderation, until reviewed
+            noticeDiv.textContent = "Thanks! Your comment will appear once it has been reviewed."
+            noticeDiv.style.display = "block"
+        }
         await fetchComments()
 
         setTimeout(resetSubmitState, resubmissionDelay) // Prevent double submissions (double-click etc)
@@ -178,12 +184,14 @@ function injectCommentsSection() {
                 placeholder="Write a comment..." tabindex="2"></textarea>
             <input type="hidden" name="cmt-timestamp" value="${Date.now()}" />
             <div id="submit-error" style="display: none;"></div>
+            <div id="submit-notice" style="display: none; margin-top: 0.5rem;"></div>
         </form>
         <div id="comments-list"></div>
     `
     newCommentForm = document.getElementById("new-comment")
     submitBtn = document.getElementById("cmt-submit")
     errorDiv = document.getElementById("submit-error")
+    noticeDiv = document.getElementById("submit-notice")
     commentsListDiv = document.getElementById("comments-list")
 
     // Events
