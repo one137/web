@@ -26,6 +26,18 @@ function formatDate(dateString) {
 }
 
 /**
+ * Escapes text for insertion as HTML. Authors' names are stored as typed, unlike messages which
+ * the backend sanitizes, so a name like <img onerror=...> would otherwise run in every visitor's page.
+ * @param {string} text
+ * @returns {string}
+ */
+function escapeHtml(text) {
+    const div = document.createElement("div")
+    div.textContent = text
+    return div.innerHTML
+}
+
+/**
  * Returns the current page's name, which identifies for the backend which comments to load (GET) or 
  * "where" to save the new comment (POST).
  * E.g. https://one137.dev/knowledge/Homelab/XYZ/Debian-Systems => Debian-Systems
@@ -132,7 +144,7 @@ async function fetchComments() {
         const commentsHtml = comments.map(comment => `
             <div class="comment">
                 <div class="comment-header">
-                    <span class="comment-author">${comment.author}</span> –
+                    <span class="comment-author">${escapeHtml(comment.author)}</span> –
                     <span class="comment-timestamp">${formatDate(comment.timestamp)}</span>
                 </div>
                 <div class="comment-message">${comment.message}</div>
